@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Quiz Generator</title>
+
+<style>
+body{
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding:10px;
+    background:antiquewhite;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:transparent;
+    padding:15px;
+    border-radius:12px;
+}
+
+textarea{
+    width:100%;
+    height:170px;
+    padding:12px;
+    font-size:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    display: none;
+    box-sizing: border-box;
+}
+
+button{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition: 0.3s;
+    width:100%;
+    max-width:250px;
+    display:block;
+    margin:auto;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.question{
+    margin-top:15px;
+    padding:20px;
+    border-radius:10px;
+    background:white;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    word-wrap: break-word;
+}
+
+.question h4{
+    margin-bottom:10px;
+    font-size:16px;
+}
+
+label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:8px 0;
+    cursor:pointer;
+    font-size:15px;
+    flex-wrap: wrap;
+}
+
+input[type="radio"]{
+    width:20px;
+    height:20px;
+    cursor:pointer;
+}
+
+.submit-area{
+    text-align:center;
+    margin-top:20px;
+}
+
+#score{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+    color:#2e7d32;
+}
+
+/* Responsive adjustments */
+@media only screen and (max-width:600px){
+    .question{
+        padding:15px;
+    }
+    .question h4{
+        font-size:14px;
+    }
+    label{
+        font-size:14px;
+    }
+    button{
+        font-size:14px;
+        padding:10px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<textarea id="quizInput" >
+The content of genetic material in a cell in telophase of meiosis II is | 1n2chr2c | 2n1chr2c | 1n1chr1c | 2n2chr4c | 1n4chr4c | 3
+In the family, one of the parents is homozygous for the dominant gene of polydactyly, and the second is healthy | segregation | dominance | independent assortment | gametes purity | linked inheritance | 2
+Father is homozygous for dark enamel, mother normal | segregation | incomplete linkage | independent assortment | complete linkage | dominance | 5
+Husband and wife are heterozygous for wide gap between incisors | dominance | independent assortment | segregation | incomplete linkage | complete linkage | 3
+Child has wide gap, brother without gap | recessive homozygote | dominant homozygote | heterozygote | diheterozygote | triheterozygote | 1
+Daughter has achondroplasia (dominant), brother normal | AA | Aa | aa | AaBb | AABB | 3
+Woman deaf (recessive), husband normal homozygous | 25% | 50% | 75% | 100% | 0% | 5
+One healthy parent carries recessive PKU gene | 0% | 25% | 50% | 75% | 100% | 1
+Healthy parents have two sons with PKU, one daughter healthy, probability 4th child | 0% | 50% | 25% | 75% | 100% | 3
+Healthy parents have child with PKU, genotypes of parents | AA×AA | AA×Aa | Aa×aa | Aa×Aa | aa×aa | 4
+Blue-eyed father, brown-eyed mother, 2 children blue-eyed | Aa×aa | AA×aa | aa×aa | AA×Aa | Aa×AA | 1
+Heterozygous brown-eyed parents (Aa×Aa) – F1 phenotype | 100% brown | 100% blue | 1 brown : 1 blue | 1 brown : 3 blue | 3 brown : 1 blue | 5
+Parents with hemoglobinopathy, healthy son | mother heterozygous, father absent | both homozygous | both heterozygous | father heterozygous, mother absent | gene absent in both | 3
+Marfan’s syndrome – genetic phenomenon | pleiotropy | incomplete dominance | multiple alleles | codominance | complementary genes action | 1
+Hartnup disorder – single gene mutation, genetic phenomenon | complementary genes action | polygeny | codominance | pleiotropy | incomplete dominance | 4
+Allele interactions | codominance, epistasis | complementary genes action, overdominance | polygeny, complementary genes action | epistasis, incomplete dominance | dominance, overdominance | 5
+Gene interactions | polygeny, complementary genes action | codominance, epistasis | complementary genes action, overdominance | dominance, overdominance | epistasis, incomplete dominance | 4
+Different degree of hereditary disease development | penetrance | expressivity | heredity | mutability | polygeny | 2
+Cystinuria – different symptoms in heterozygotes and homozygotes | complementary genes action | epistasis | incomplete dominance | dominance | codominance | 3
+Clinically healthy people in high altitude show anemia – genotype | ХСХс | SS | IAI0 | ХсХс | Ss | 1
+Couple has child with sickle cell anemia – parents genotype | SS×SS | Ss×Ss | ХСХс×ХсY | ХсХс×ХсY | IAIB×IAI0 | 2
+IAIB blood group, antigen A and B present – genetic phenomenon | codominance | complementary genes action | incomplete dominance | polygeny | epistasis | 1
+Father 0 blood group, mother AB – children blood groups | AB | 0, A, B, AB | 0, AB | 0 | A, B | 2
+Parents with B and 0 blood groups have a child with 0 blood type | 50 % | 25 % | 0 % | 75 % | 100 % | 1
+Parents with B and A blood groups have a child with 0 blood group | 0 % | 50 % | 25 % | 75 % | 100 % | 2
+Heterozygous parents with B and A blood groups – probability child has 0 blood group | 0 % | 50 % | 75 % | 25 % | 100 % | 4
+Heterozygous parents with B and A blood groups – probability child has A blood group | 25 % | 0 % | 50 % | 75 % | 100 % | 3
+Heterozygous parents with B and A blood groups – probability child has AB blood group | 0 % | 25 % | 50 % | 75 % | 100 % | 2
+Child has AB blood group, father B – mother blood group | 0 or B | B or A | AB or 0 | AB or B | A or AB | 2
+Child has AB blood group, father A – mother blood group | 0 or B | A or AB | B or A | AB or B | AB or 0 | 1
+Child has 0 blood group, father A – mother blood group | A, B or AB | AB | 0, A or B | AB or 0 | AB or B | 3
+Child has A blood group, father B – mother blood group | A or AB | 0 or B | B or A | AB or 0 | AB or B | 1
+Woman I (0) Rh-, man IV (AB) Rh+ – possible children | IV (AB) Rh+ | IV (AB) Rh- | III (B) Rh+ | I (0) Rh+ | I (0) Rh- | 4
+Woman III (B) Rh- has child II (A) – father blood group | I (0), Rh+ | II (A), Rh+ | III (B), Rh+ | I (0), Rh- | II (A), Rh- | 2
+Girl 0 blood, sister AB – parents blood groups | A (IAI0) and B (IBI0) | A (IAIA) and B (IBI0) | 0 (I0I0) and AB (IAIB) | B (IBI0) and AB (IAIB) | 0 (I0I0) and B (IBI0) | 1
+Husband AB, wife B, father wife 0 – children cannot have | IAIB | IBIB | IAI0 | IBI0 | I0I0 | 5
+Tooth enamel color – incomplete dominance – genotypes and phenotypes | 3 genotypes and 4 phenotypes | 4 genotypes and 4 phenotypes | 6 genotypes and 4 phenotypes | 3 genotypes and 3 phenotypes | 6 genotypes and 6 phenotypes | 4
+Tooth enamel color – incomplete dominance – phenotypes | 3 | 2 | 4 | 5 | 6 | 1
+Normal hearing depends on two dominant genes – type of gene interaction | dominance | complementary action | polygeny | codominance | epistasis | 3
+Husband DDee, wife ddEE – children normal hearing – gene interaction | dominance | epistasis | complementary action | polygeny | overdominance | 3
+Parents I (0) and II (A) – child IV (AB) – allele interaction | epistasis recessive | codominance | polygeny | incomplete dominance | complementary action | 2
+Skin pigmentation – number of dominant genes increases pigmentation – gene interaction | pleiotropy | epistasis | codominance | polygeny | complementary action | 4
+Skin pigmentation controlled by three pairs of unlinked genes – AABBCC genotype | black (negroid) | white (european) | yellow (mongoloid) | brown (mulatto) | white (albino) | 1
+Milk secretion – polymeric genes – woman lacks milk | M1m1M2m2 | m1m1M2m2 | m1m1m2m2 | M1M1m2m2 | M1m1m2m2 | 3
+Enamel hypoplasia – X-linked dominant – woman normal, husband affected – who affected | only daughters | all children | only sons | half of daughters | half of sons | 3
+Father healthy, mother heterozygous vitamin-D-resistant rickets – affected children | only daughters | only sons | all children | all healthy | half of daughters and sons | 5
+Vitamin D-resistant rickets – dominant X-linked – healthy boy genotype | AA | XAY | XaY | Aa | aa | 3
+Woman healthy, husband dominant X-linked disease – affected children | only daughters | all children | only sons | half of sons | half of daughters | 3
+Probability boy with hemophilia-A – mother and grandparents unaffected, father sick | 75 % | 0 % | 50 % | 25 % | 100 % | 3
+Husband has hemophilia-B, woman unaffected – risk children | 0 % | 50 % | 75 % | 25 % | 100 % | 1
+Man color blind, wife allele absent – probability children color blind | 25 % | 0 % | 50 % | 75 % | 100 % | 2
+Couple healthy, wife's father hemophilia-A – affected children | sons and daughters | only daughters | half of daughters | all children | half of sons | 5
+Albino female, normal clotting, 0 blood group – genotype | aaIAIAXhXh | aaI0I0XHXH | AaIAI0XHXH | AAI0I0XHXh | AAIAIBXHXH | 2
+Hypertrichosis of ears – father to sons each generation – inheritance | Y-linked | autosomal recessive | autosomal dominant | X-linked recessive | X-linked dominant | 1
+Probability boy with hypertrichosis – father affected, Y-linked | 0 % | 25 % | 35 % | 100 % | 75 % | 4
+Father has hypertrichosis, mother healthy – probability child Y-linked trait | 50 % | 25 % | 12.5 % | 6.25 % | 100 % | 1
+Very large teeth – Y-linked, mother normal, son large – father probability | 75 % | 50 % | 25 % | 12.5 % | 100 % | 5
+Father and four sons syndactyly, daughters normal – inheritance | autosomal dominant | Y-linked | autosomal recessive | X-linked dominant | X-linked recessive | 2
+Karyotype 46, XY, female secondary sex characteristics – diagnosis | Down syndrome | poly-X syndrome | Klinefelter syndrome | Morris syndrome | Turner syndrome | 3
+Endemic goiter Belarus – type of diversity | modificational | mutational | combinative | ontogenetic | correlative | 1
+Child born with cleft lip/palate – mother rubella, normal karyotype – anomaly | combinative diversity | polyploidy | chromosomal mutation | aneuploidy | modificational diversity | 5
+Child with PKU treated early – type of diversity | modificational | combinative | somatic | genotypic | all answers correct | 5
+Drug effect during pregnancy – change in child – type of diversity | combinative | modificational | mutational | hereditary | recombinational | 2
+Child tooth hypoplasia/discoloration – mother drugs – type of diversity | combinative | modificational | mutational | hereditary | recombinational | 2
+Child born with adrenogenital syndrome traits – mother took synthetic hormones – type of variation | combinative | modificational | mutational | hereditary | recombinational | 2
+AB0 system – three allelic states, child IV from II and III parents – variability | combinative | phenotypic | mutational | ontogenetic | modificational | 1
+Long-term drug use before pregnancy – effect on baby – type | ontogenetic | mutagenic | oncogenic | embryotoxic | fetotoxic | 4
+MN system – M allele original, N allele appears due to | combination of genes | DNA repair | DNA replication | crossing-over | mutation | 5
+Mutation types – general | gene mutation | genome mutation | chromosome mutation | polyploidy | aneuploidy | 1
+Rickets – dominant – possible cause | - | - | - | - | - | 2
+T↔G substitution – mutation type | translocation | missense | transition | transversion | inversion | 4
+Viral RNA UAA→UGA – mutation type | transition | nucleotide deletion | transversion | nucleotide insertion | inversion | 1
+Т↔G gene mutation – amino acid replacement – mutation type | deletion | duplication | missense | frame shift | translocation | 3
+γ-radiation, 2 nucleotides lost – induced mutation | duplication | inversion | deletion | translocation | replication | 3
+Base substitution mutation – effect except | reading frame changes | codon→stop | codon→another amino acid | codon→termination | codon→same amino acid | 5
+I meiotic division, transfer between nonhomologous chromosomes | inversion | deletion | insertion | transversion | translocation | 5
+DNA region turned 180° – mutation | deletion | inversion | duplication | translocation | replication | 2
+Different iris color in eyes – mutation | generative | heteroploidy | somatic | polyploidy | aneuploidy | 3
+Colchicine – 92 chromosomes in human lymphocytes – mutation | polyploidy | aneuploidy | deletion | inversion | translocation | 1
+</textarea>
+
+<div id="quiz"></div>
+
+<div class="submit-area">
+    <button onclick="submitQuiz()">Submit Quiz</button>
+</div>
+
+<div id="score"></div>
+
+</div>
+
+<script>
+let correctAnswers = [];
+
+function generateQuiz(){
+    const data = document.getElementById("quizInput").value.trim().split("\n");
+    const quizDiv = document.getElementById("quiz");
+    const scoreDiv = document.getElementById("score");
+
+    quizDiv.innerHTML = "";
+    scoreDiv.innerHTML = "";
+    correctAnswers = [];
+
+    data.forEach((line,index)=>{
+        const parts = line.split("|");
+        if(parts.length < 7) return;
+
+        correctAnswers[index] = parts[6].trim();
+
+        let qHTML = `<div class="question">
+        <h4>${index+1}. ${parts[0]}</h4>`;
+
+        for(let i=1;i<=5;i++){
+            qHTML += `
+            <label>
+                <input type="radio" name="q${index}" value="${i}">
+                ${parts[i]}
+            </label>`;
+        }
+
+        qHTML += `</div>`;
+        quizDiv.innerHTML += qHTML;
+    });
+}
+generateQuiz();
+
+function submitQuiz(){
+    let score = 0;
+    const questions = document.querySelectorAll(".question");
+
+    questions.forEach((q,index)=>{
+        const selected = q.querySelector("input[type=radio]:checked");
+        if(selected && selected.value === correctAnswers[index]){
+            score++;
+        }
+    });
+
+    document.getElementById("score").innerHTML =
+        `🎯 Your Score: ${score} / ${questions.length}`;
+}
+</script>
+
+</body>
+</html>
